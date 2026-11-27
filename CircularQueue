@@ -1,0 +1,62 @@
+class CircularQueue {
+    int[] q;
+    int f, r, n;
+
+    CircularQueue(int s) {
+        n = s;
+        q = new int[n];
+        f = r = -1;
+    }
+
+    void enqueue(int x) {
+        if ((r + 1) % n == f) {
+            System.out.println("Full");
+            return;
+        }
+        if (f == -1)
+            f = 0;
+        r = (r + 1) % n;
+        q[r] = x;
+    }
+
+    void dequeue() {
+        if (f == -1) {
+            System.out.println("Empty");
+            return;
+        }
+        System.out.println(q[f]);
+        if (f == r)
+            f = r = -1;
+        else
+            f = (f + 1) % n;
+    }
+
+    void display() {
+        if (f == -1) {
+            System.out.println("Empty");
+            return;
+        }
+        int i = f;
+        while (true) {
+            System.out.print(q[i] + " ");
+            if (i == r)
+                break;
+            i = (i + 1) % n;
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] a) {
+        CircularQueue cq = new CircularQueue(5);
+        cq.enqueue(10);
+        cq.enqueue(20);
+        cq.enqueue(30);
+        cq.display();
+        cq.dequeue();
+        cq.display();
+        cq.enqueue(40);
+        cq.enqueue(50);
+        cq.enqueue(60);
+        cq.display();
+    }
+}
